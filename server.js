@@ -13,9 +13,10 @@ app.post('/get-pdf', async (req, res) => {
         });
     }
 
-    // NetSuite Scriptlet URL using script=2488 (the one that works).
-    // Suitelet should read request parameter `date` (DD MM YYYY from the client).
-    const netsuiteUrl = `https://8869626.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=2488&deploy=1&compid=8869626&ns-at=AAEJ7tMQkTY6YGNLMcMWnbPLXKyZrvVj-VOqKQqzhvPOeXo_ETk&badge=${encodeURIComponent(badge)}&iqama=${encodeURIComponent(iqama)}&date=${encodeURIComponent(date)}&postingPeriodText=${encodeURIComponent(period)}`;
+    // NetSuite sandbox Scriptlet (script 2488); Suitelet reads `date` as DD MM YYYY.
+    const netsuiteUrl =
+        'https://8869626-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=2488&deploy=1&compid=8869626_SB1&ns-at=AAEJ7tMQ5F65BASQGzWyyEf4sXNwROffcsvTm6SIjTms6ZTuMKc' +
+        `&badge=${encodeURIComponent(badge)}&iqama=${encodeURIComponent(iqama)}&date=${encodeURIComponent(date)}&postingPeriodText=${encodeURIComponent(period)}`;
 
     try {
         const response = await axios.get(netsuiteUrl);
